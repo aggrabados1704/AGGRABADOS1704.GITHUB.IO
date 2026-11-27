@@ -7,10 +7,11 @@
 .bn {
   display: block;
   width: 100%;
-  max-width: 1040px;
-  height: clamp(100px, 16vw, 180px);
+  max-width: none;
+  height: auto;
+  max-height: none;
   margin: 0 auto;
-  object-fit: cover;
+  object-fit: contain;
   border: 0;
   border-radius: 0;
 }
@@ -45,8 +46,6 @@
     padding: 10px 0 14px;
   }
 
-  .bn {
-    height: 120px;
   }
 
   .promo {
