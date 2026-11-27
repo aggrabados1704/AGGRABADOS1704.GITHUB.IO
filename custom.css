@@ -16,6 +16,36 @@
   border-radius: 0;
 }
 
+/* El servicio se abre como cartel al pulsar el enlace del encabezado (#serv).
+   Oculto por defecto para que no quede suelto antes de las categorías. */
+#serv {
+  display: none;
+}
+
+#serv:target {
+  display: block;
+  position: fixed;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  margin: 0;
+  padding: 24px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--mute);
+  text-align: center;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 55%), 0 12px 40px rgb(0 0 0 / 30%);
+}
+
+#serv strong {
+  color: var(--ink);
+}
+
 .promo {
   top: 10px;
   left: 10px;
@@ -46,8 +76,6 @@
     padding: 10px 0 14px;
   }
 
-  }
-
   .promo {
     top: 8px;
     left: 8px;
@@ -57,5 +85,9 @@
 
   .promo.nav {
     font-size: 0.76rem;
+  }
+
+  #serv:target {
+    padding: 20px 16px;
   }
 }
