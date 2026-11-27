@@ -1,0 +1,62 @@
+/* Ajustes visuales para el banner y las etiquetas promocionales.
+   Cargar este archivo DESPUÉS del bloque <style> de index.html. */
+.hero {
+  padding: 18px 0 20px;
+}
+
+.bn {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  height: clamp(100px, 16vw, 180px);
+  margin: 0 auto;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+
+.promo {
+  top: 10px;
+  left: 10px;
+  right: auto;
+  width: auto;
+  max-width: calc(100% - 20px);
+  padding: 7px 12px;
+  border-radius: 999px;
+  text-align: left;
+  font-size: 0.78rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.promo::after {
+  display: none;
+}
+
+.promo.nav {
+  font: 700 0.82rem/1 "Mountains of Christmas", "Snell Roundhand", "Brush Script MT", cursive;
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 10px 0 14px;
+  }
+
+  .bn {
+    height: 120px;
+  }
+
+  .promo {
+    top: 8px;
+    left: 8px;
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+
+  .promo.nav {
+    font-size: 0.76rem;
+  }
+}
