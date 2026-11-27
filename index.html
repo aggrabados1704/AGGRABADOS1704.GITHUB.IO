@@ -15,10 +15,10 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
-.hero{background:var(--hero) center/cover;color:var(--heroink);text-align:center;padding:44px 18px 30px}
+.hero{background:var(--hero) center/cover;color:var(--heroink);text-align:center;padding:18px 0 20px}
 .hero h1{margin:0;font:400 clamp(2.6rem,9vw,4.2rem)/1 "Snell Roundhand","Segoe Script","Brush Script MT",cursive;letter-spacing:.01em;background:linear-gradient(180deg,#f4f5f6,#9aa0a6 55%,#d9dcdf);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin:10px auto 18px;max-width:34ch;color:#b8bcc1}
-.bn{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.bn{display:block;width:100%;max-width:1040px;height:clamp(100px,16vw,180px);margin:0 auto;object-fit:cover;border:0;border-radius:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:560px;margin:0 auto}
 .btn{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;border-radius:8px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;display:inline-block}
@@ -41,7 +41,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:
 .ph{display:grid;place-items:center;color:var(--mute);font-size:.85rem}
 .ss .car img,.ss .car .ph{filter:grayscale(1) contrast(.95) brightness(.92)}
 .ban{position:absolute;left:-12%;right:-12%;top:50%;transform:translateY(-50%) rotate(-14deg);background:rgba(20,21,23,.86);color:#fff;text-align:center;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:1rem;padding:9px 0;border-block:2px solid rgba(255,255,255,.75);pointer-events:none;z-index:2}
-.promo{position:absolute;top:0;left:0;right:0;z-index:2;pointer-events:none;text-align:center;padding:6px 8px 10px;color:var(--pt);background:linear-gradient(180deg,var(--pa),var(--pb));font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.promo{position:absolute;top:0;left:0;right:0;z-index:2;pointer-events:none;text-align:center;padding:6px 8px 10px;color:var(--pt);background:linear-gradient(180deg,var(--pa),var(--pb));font-weight:800}
 .promo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:repeating-linear-gradient(135deg,#fff 0 6px,var(--pc) 6px 12px)}
 .promo.nav{--pa:#c8102e;--pb:#8a0b20;--pt:#fff4cf;--pc:#1f7a3d;font:700 1.2rem/1.1 "Mountains of Christmas","Snell Roundhand","Brush Script MT",cursive;letter-spacing:.03em;text-transform:none}
 .promo.pad{--pa:#1d4f91;--pb:#14355f;--pt:#fff;--pc:#9ec5ff}
