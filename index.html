@@ -67,9 +67,14 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:
   <p>Grabado láser en termos, mates, vasos y más.</p>
   <div class="hb" id="hb"></div>
 </header>
-<section id="serv">
-  <p><strong>Servicio de grabado.</strong> ¿Ya tenés un objeto y querés personalizarlo? ¿Buscás regalos empresariales o souvenirs? Grabado de una pieza desde $5.000 cada una. Consultá precio mayorista por WhatsApp.</p>
-</section>
+$("#hb").innerHTML = `<a class="btn f" target="_blank" rel="noopener noreferrer" href="${wa}">Consultar por WhatsApp</a>
+  <a class="btn" href="#serv">Servicio de grabado</a>
+  <a class="btn" target="_blank" rel="noopener noreferrer" href="${IG}">Ver trabajos en Instagram</a>
+  <a class="btn" target="_blank" rel="noopener noreferrer" href="${PIN}">Ideas para grabados</a>`;
+const bn = BANNER && driveImg(BANNER, 1600);
+if(bn){ const im = new Image(); im.className = "bn"; im.alt = "A&G Grabados";
+  im.onload = () => { const h = $("#hero"), t = h.querySelector("h1"); h.insertBefore(im, t); t.classList.add("sr"); };
+  im.src = bn; }
 <div class="tools">
   <input type="search" id="q" placeholder="Buscar por nombre o código" aria-label="Buscar">
   <div class="chips" id="chips"></div>
@@ -151,8 +156,13 @@ const norm = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").
 const num = s => { const n = parseInt(String(s||"").replace(/[.,]\d{1,2}$/,"").replace(/[^\d]/g,""),10); return isNaN(n)?0:n; };
 const money = n => "$" + n.toLocaleString("es-AR");
 const frase = s => { let t = String(s).toLowerCase().replace(/(\d)ml\b/g,"$1 ml").replace(/(\d)l\b/g,"$1 L"); return t.charAt(0).toUpperCase()+t.slice(1); };
-const driveImg = (v, w) => { const m = String(v).match(/\/d\/([\w-]{15,})|[?&]id=([\w-]{15,})|^([\w-]{25,})$/); const id = m && (m[1]||m[2]||m[3]); return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w${w}` : (/^https?:|^[\w./-]+\.(jpe?g|png|webp)$/i.test(v) ? v : ""); };
-
+const driveImg = (v, w) => {
+  const m = String(v).match(/\/d\/([\w-]{15,})|[?&]id=([\w-]{15,})|^([\w-]{25,})$/);
+  const id = m && (m[1] || m[2] || m[3]);
+  return id
+    ? `https://drive.google.com/thumbnail?id=${id}&sz=w${w}&cache=${Date.now()}`
+    : String(v);
+};
 const fotos = cod => (FOTOS[String(cod).toUpperCase()]||"").split(",").filter(Boolean).map(id => "https://drive.google.com/thumbnail?id="+id+"&sz=w700");
 let P = SNAP.split("\n").map(l => { const a = l.split("|"); return {cod:a[0],cat:a[1],nom:a[2],marca:a[3],sin:num(a[4]),con:num(a[5]),ley:"",imgs:fotos(a[0])}; });
 let cat = "Todos", texto = "";
