@@ -1,3 +1,19 @@
+/*
+ * Ajuste del banner principal.
+ * object-fit: contain muestra toda la imagen sin recortes.
+ * height:auto conserva automáticamente la proporción original.
+ */
+.bn {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+}
+
 /* Restablece el tamaño del texto del servicio: body usa font-size: 0 para ocultar
    contenido suelto, y ese valor se heredaba dentro del modal. */
 #serv {
