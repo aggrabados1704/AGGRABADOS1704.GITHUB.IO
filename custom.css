@@ -18,33 +18,34 @@
 
 /* El servicio se abre como cartel al pulsar el enlace del encabezado (#serv).
    Oculto por defecto para que no quede suelto antes de las categorías. */
-#serv {
-  display: none;
+#serv{
+  display:none;
+  max-width:760px;
+  margin:0 auto;
+  padding:18px;
+  color:var(--mute);
+  text-align:center
 }
 
-#serv:target {
-  display: block;
-  position: fixed;
-  z-index: 20;
-  top: 50%;
-  left: 50%;
-  width: min(760px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
-  overflow: auto;
-  margin: 0;
-  padding: 24px;
-  transform: translate(-50%, -50%);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--card);
-  color: var(--mute);
-  text-align: center;
-  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 55%), 0 12px 40px rgb(0 0 0 / 30%);
+#serv:target{
+  display:block;
+  position:fixed;
+  z-index:20;
+  top:50%;
+  left:50%;
+  width:min(760px,calc(100vw - 32px));
+  max-height:calc(100vh - 32px);
+  overflow:auto;
+  margin:0;
+  padding:24px;
+  transform:translate(-50%,-50%);
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card);
+  box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 12px 40px rgba(0,0,0,.3)
 }
 
-#serv strong {
-  color: var(--ink);
-}
+#serv strong{color:var(--ink)}
 
 .promo {
   top: 10px;
