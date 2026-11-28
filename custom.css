@@ -1,111 +1,13 @@
-/* Ajustes visuales para el banner y las etiquetas promocionales.
-   Cargar este archivo DESPUÉS del bloque <style> de index.html. */
-.hero {
-  padding: 18px 0 20px;
+/* Restablece el tamaño del texto del servicio: body usa font-size: 0 para ocultar
+   contenido suelto, y ese valor se heredaba dentro del modal. */
+#serv {
   font-size: 16px;
 }
 
-.bn {
+/* Información de precios y consulta mayorista del servicio de grabado. */
+#serv p::after {
+  content: "Por unidad, el servicio de grabado tiene un costo desde $5.000. Para pedidos por mayor, consultanos por WhatsApp.";
   display: block;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  max-height: none;
-  margin: 0 auto;
-  object-fit: contain;
-  border: 0;
-  border-radius: 0;
-}
-
-/* El HTML actual tiene un bloque de JavaScript suelto entre el encabezado y el catálogo.
-   Oculta ese texto y los enlaces sueltos mientras se corrige el marcado de origen. */
-body {
-  font-size: 0;
-}
-
-body > a:not(#wa) {
-  display: none !important;
-}
-
-.tools,
-main,
-#toast {
-  font-size: 16px;
-}
-
-/* El servicio se abre como cartel al pulsar el enlace del encabezado (#serv).
-   Oculto por defecto para que no quede suelto antes de las categorías. */
-#serv{
-  display:none;
-  max-width:760px;
-  margin:0 auto;
-  padding:18px;
-  color:var(--mute);
-  text-align:center
-}
-
-#serv:target{
-  display:block;
-  position:fixed;
-  z-index:20;
-  top:50%;
-  left:50%;
-  width:min(760px,calc(100vw - 32px));
-  max-height:calc(100vh - 32px);
-  overflow:auto;
-  margin:0;
-  padding:24px;
-  transform:translate(-50%,-50%);
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:var(--card);
-  box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 12px 40px rgba(0,0,0,.3)
-}
-
-#serv strong{color:var(--ink)}
-
-.promo {
-  top: 10px;
-  left: 10px;
-  right: auto;
-  width: auto;
-  max-width: calc(100% - 20px);
-  padding: 7px 12px;
-  border-radius: 999px;
-  text-align: left;
-  font-size: 0.78rem;
-  line-height: 1;
-  letter-spacing: 0.03em;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
-
-.promo::after {
-  display: none;
-}
-
-.promo.nav {
-  font: 700 0.82rem/1 "Mountains of Christmas", "Snell Roundhand", "Brush Script MT", cursive;
-  letter-spacing: 0.03em;
-  text-transform: none;
-}
-
-@media (max-width: 600px) {
-  .hero {
-    padding: 10px 0 14px;
-  }
-
-  .promo {
-    top: 8px;
-    left: 8px;
-    padding: 6px 10px;
-    font-size: 0.72rem;
-  }
-
-  .promo.nav {
-    font-size: 0.76rem;
-  }
-
-  #serv:target {
-    padding: 20px 16px;
-  }
+  margin-top: 10px;
+  color: var(--ink);
 }
