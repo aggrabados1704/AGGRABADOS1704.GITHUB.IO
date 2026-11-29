@@ -27,3 +27,19 @@
   margin-top: 10px;
   color: var(--ink);
 }
+
+/* Prioridad de categorías: Combos, Mates y Botellas. Las demás conservan
+   el orden alfabético que ya genera la página. */
+#chips .chip[data-cat="COMBOS"],
+#lista .card[data-cod^="COM-"] {
+  order: -3;
+}
+#chips .chip[data-cat="MATES"],
+#chips .chip[data-cat="MATE"],
+#lista .card[data-cod^="MAT-"] {
+  order: -2;
+}
+#chips .chip[data-cat="BOTELLAS"],
+#lista .card[data-cod^="BOT-"] {
+  order: -1;
+}
