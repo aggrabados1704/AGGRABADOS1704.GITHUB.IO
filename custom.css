@@ -28,18 +28,13 @@
   color: var(--ink);
 }
 
-/* Prioridad de categorías: Combos, Mates y Botellas. Las demás conservan
-   el orden alfabético que ya genera la página. */
-#chips .chip[data-cat="COMBOS"],
-#lista .card[data-cod^="COM-"] {
-  order: -3;
-}
+/* Orden visual de categorías prioritarias. */
+#chips .chip[data-cat="COMBOS"] { order: -3; }
 #chips .chip[data-cat="MATES"],
-#chips .chip[data-cat="MATE"],
-#lista .card[data-cod^="MAT-"] {
-  order: -2;
-}
-#chips .chip[data-cat="BOTELLAS"],
-#lista .card[data-cod^="BOT-"] {
-  order: -1;
-}
+#chips .chip[data-cat="MATE"] { order: -2; }
+#chips .chip[data-cat="BOTELLAS"] { order: -1; }
+
+/* Orden visual de los productos por código: COM, MAT y BOT. */
+#lista .card[data-cod^="COM-"] { order: -3; }
+#lista .card[data-cod^="MAT-"] { order: -2; }
+#lista .card[data-cod^="BOT-"] { order: -1; }
