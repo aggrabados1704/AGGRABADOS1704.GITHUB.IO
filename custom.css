@@ -12,6 +12,8 @@
   object-fit: contain;
   border: 0;
   border-radius: 0;
+  /* Reemplaza la imagen configurada en el HTML por el nuevo banner de Drive. */
+  content: url("https://drive.google.com/thumbnail?id=120CdkUIasUqpatBPWhnw4ei9xoj70fm2&sz=w1600");
 }
 
 /* Restablece el tamaño del texto del servicio: body usa font-size: 0 para ocultar
